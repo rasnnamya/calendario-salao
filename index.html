@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Essência - Agendamento Premium</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Botão Modo Escuro/Claro -->
+  <button class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <div class="container">
+    
+    <!-- Cabeçalho Premium -->
+    <div class="header-premium">
+      <div class="logo-premium">
+        <i class="fas fa-spa"></i>
+        <h1>Nova<span>Essência</span></h1>
+      </div>
+      <p class="slogan">Beleza que transforma, cuidado que acolhe</p>
+    </div>
+
+    <!-- Barra de Progresso -->
+    <div class="progress-wrapper">
+      <div class="progress-step active" data-step="1">
+        <div class="step-number">1</div>
+        <span>Data</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="2">
+        <div class="step-number">2</div>
+        <span>Serviço</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="3">
+        <div class="step-number">3</div>
+        <span>Profissional</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="4">
+        <div class="step-number">4</div>
+        <span>Confirmação</span>
+      </div>
+    </div>
+
+    <!-- PASSO 1: CALENDÁRIO -->
+    <div class="step-content active" id="step1">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Escolha uma data</h3>
+        </div>
+        
+        <div class="calendar-nav">
+          <button onclick="mesAnterior()" class="nav-btn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <h2 id="mesAno"></h2>
+          <button onclick="proximoMes()" class="nav-btn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <div id="calendario"></div>
+        
+        <button class="btn-next" id="nextStep1" disabled>
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- PASSO 2: SERVIÇOS -->
+    <div class="step-content" id="step2">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-cut"></i>
+          <h3>Escolha o serviço</h3>
+        </div>
+        
+        <div class="servicos-grid" id="servicosGrid">
+          <!-- Serviços serão inseridos via JS -->
+        </div>
+        
+        <div class="button-group">
+          <button class="btn-back" onclick="prevStep(2)">
+            <i class="fas fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn-next" id="nextStep2" disabled>
+            Continuar <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSO 3: PROFISSIONAIS -->
+    <div class="step-content" id="step3">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-users"></i>
+          <h3>Escolha o profissional</h3>
+        </div>
+        
+        <div class="profissionais-grid" id="profissionaisGrid"></div>
+        
+        <div class="button-group">
+          <button class="btn-back" onclick="prevStep(3)">
+            <i class="fas fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn-next" id="nextStep3" disabled>
+            Continuar <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSO 4: CONFIRMAÇÃO -->
+    <div class="step-content" id="step4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-check-circle"></i>
+          <h3>Confirme seus dados</h3>
+        </div>
+        
+        <div class="resumo-agendamento" id="resumoAgendamento"></div>
+        
+        <input type="text" id="nomeCliente" placeholder="Seu nome completo" class="input-moderno">
+        <input type="tel" id="telefoneCliente" placeholder="WhatsApp (opcional)" class="input-moderno">
+        
+        <div class="button-group">
+          <button class="btn-back" onclick="prevStep(4)">
+            <i class="fas fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn-confirmar" onclick="confirmarAgendamento()">
+            <i class="fas fa-check"></i> Confirmar Agendamento
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO DE AGENDAMENTOS -->
+    <div class="card agendamentos-card">
+      <div class="card-header">
+        <i class="fas fa-list"></i>
+        <h3>Próximos Agendamentos</h3>
+        <button onclick="exportarPDF()" class="btn-export">
+          <i class="fas fa-file-pdf"></i> Exportar
+        </button>
+      </div>
+      
+      <div id="listaAgendamentos">
+        <div class="empty-state">
+          <i class="fas fa-calendar-plus"></i>
+          <p>Nenhum agendamento por enquanto</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <i class="fas fa-check-circle modal-icon"></i>
+      <h3>Agendamento Confirmado!</h3>
+      <p id="modalMensagem"></p>
+      <button onclick="fecharModal()" class="btn-modal">Fechar</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
