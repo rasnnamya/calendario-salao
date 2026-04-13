@@ -37,6 +37,3 @@ Sistema completo de agendamento para salão de beleza desenvolvido como projeto 
 | html2pdf.js | Exportação de relatórios em PDF |
 | LocalStorage | Persistência de dados no navegador |
 
----
-
-## 📁 Estrutura do Projeto
